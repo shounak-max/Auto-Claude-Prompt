@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "name": "Auto Claude Prompt",
+  "version": "1.0.0",
+  "description": "Automatically continues Claude after the 5-hour usage limit countdown and adds a custom instruction quick-send button.",
+  "permissions": [
+    "alarms",
+    "storage",
+    "tabs",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://claude.ai/*"
+  ],
+  "background": {
+    "service_worker": "src/background/service-worker.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_title": "Auto Claude Prompt",
+    "default_icon": {
+      "16": "assets/icon16.png",
+      "48": "assets/icon48.png",
+      "128": "assets/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "assets/icon16.png",
+    "48": "assets/icon48.png",
+    "128": "assets/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://claude.ai/*"
+      ],
+      "js": [
+        "src/content/claude-selectors.js",
+        "src/content/claude-bridge.js"
+      ],
+      "css": [
+        "src/content/custom-button.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

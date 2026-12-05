@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Auto Claude Prompt</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="brand">
+        <img class="brand-icon" src="../../assets/icon48.png" alt="Auto Claude Prompt" width="24" height="24" />
+        <div class="brand-text">
+          <h1 class="title">Auto Claude Prompt</h1>
+          <div class="badges">
+            <span id="tabBadge" class="badge badge-muted" title="Claude.ai tab connection status">
+              <span class="dot" aria-hidden="true"></span>
+              <span id="tabBadgeText">Checking tab…</span>
+            </span>
+            <span id="statusPill" class="pill pill-idle">
+              <span id="statusPillText">Idle</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 5-Hour Countdown Card -->
+    <section class="card countdown-card" aria-label="5-Hour Auto-Continue Countdown">
+      <div class="countdown-top">
+        <span class="section-label">5-Hour Cycle</span>
+        <span id="nextTargetText" class="meta-text">Ready</span>
+      </div>
+
+      <div class="timer-row">
+        <div id="countdownDisplay" class="countdown-time" aria-live="polite">05:00:00</div>
+        <div id="autoModeTag" class="mode-tag">Auto: Continue</div>
+      </div>
+
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
+        <div id="progressFill" class="progress-fill"></div>
+      </div>
+
+      <div class="controls-row">
+        <button id="startPauseBtn" type="button" class="btn btn-primary">
+          Start 5h
+        </button>
+        <button id="resetBtn" type="button" class="btn btn-secondary" title="Reset timer back to 5:00:00">
+          Reset 5h
+        </button>
+        <button id="sendNowBtn" type="button" class="btn btn-secondary" title="Send auto-continue prompt immediately">
+          Send Now
+        </button>
+      </div>
+    </section>
+
+    <!-- Custom Instruction Section -->
+    <section class="card custom-card" aria-label="Custom Instruction">
+      <div class="custom-header">
+        <label for="customInstructionInput" class="section-label">Custom Instruction</label>
+        <span id="saveIndicator" class="save-indicator" aria-live="polite"></span>
+      </div>
+
+      <textarea
+        id="customInstructionInput"
+        class="instruction-input"
+        rows="3"
+        placeholder="Enter a custom instruction to send to Claude…"
+        spellcheck="true"
+      ></textarea>
+
+      <!-- Quick Preset Chips -->
+      <div class="presets-row" role="group" aria-label="Quick presets">
+        <button type="button" class="chip" data-preset="Continue">Continue</button>
+        <button type="button" class="chip" data-preset="Summarize &amp; Continue">Summarize &amp; Continue</button>
+        <button type="button" class="chip" data-preset="Proceed with next step">Proceed with next step</button>
+      </div>
+
+      <!-- Send Custom Instruction CTA -->
+      <button id="sendCustomBtn" type="button" class="btn btn-accent btn-full">
+        Send Custom Instruction
+      </button>
+
+      <!-- Toggles -->
+      <div class="toggles-list">
+        <label class="toggle-row" for="useCustomForAutoToggle">
+          <span class="toggle-copy">
+            <span class="toggle-title">Use custom instruction for 5-hour auto-continue</span>
+            <span class="toggle-sub">When off, auto-send uses "Continue"</span>
+          </span>
+          <input id="useCustomForAutoToggle" type="checkbox" class="toggle-input" />
+          <span class="toggle-switch" aria-hidden="true"></span>
+        </label>
+
+        <label class="toggle-row" for="showPageButtonToggle">
+          <span class="toggle-copy">
+            <span class="toggle-title">Show Custom Button on Claude page</span>
+            <span class="toggle-sub">Floating quick-send button inside claude.ai</span>
+          </span>
+          <input id="showPageButtonToggle" type="checkbox" class="toggle-input" checked />
+          <span class="toggle-switch" aria-hidden="true"></span>
+        </label>
+      </div>
+    </section>
+
+    <!-- Toast / Feedback Banner -->
+    <div id="feedbackBanner" class="feedback hidden" role="status" aria-live="polite">
+      <span id="feedbackText"></span>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <span id="lastSentText" class="footer-item">Last sent: Never</span>
+      <span id="limitCountText" class="footer-item">Limit resets: 0</span>
+    </footer>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
